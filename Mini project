@@ -1,0 +1,107 @@
+1.package seleniumpgrt;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.Select;
+
+public class Miniproject {
+	
+	 String url,alertMsg ;
+	 WebDriver driver;
+	 WebElement Bank,addcustomer,addacc,dropdown,processbtn;
+	 String FirstName="Kaleeswari",lastName="Kaviya",postCode="630312";
+	 
+	 void openurl(){
+		 url="https://www.globalsqa.com/angularJs-protractor/BankingProject/#/login";
+		 driver=new ChromeDriver();
+		 driver.get(url);
+		 driver.manage().window().maximize();
+		 driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		 
+		 System.out.println("Navigated To XYZ Bank Site");
+		 
+	 }
+	 
+	 void bankmanager() {
+		 
+		 Bank=driver.findElement(By.cssSelector("button[ng-click='manager()']"));
+		 Bank.click();
+		 System.out.println("AddCustomer clicked");
+		 
+	 }
+	 void Addcustomer() {
+		 addcustomer=driver.findElement(By.cssSelector("button[ng-class='btnClass1']"));
+		 	addcustomer.click();
+		 	System.out.println("Addcustomer is clicked");
+	 }
+	 void EnterDetails() {
+		 
+		 driver.findElement(By.xpath("//input[@placeholder='First Name']")).sendKeys(FirstName);
+		 
+		 driver.findElement(By.xpath("//input[@placeholder='Last Name']")).sendKeys(lastName);
+		 
+		 driver.findElement(By.xpath("//input[@placeholder='Post Code']")).sendKeys(postCode);
+		
+		 driver.findElement(By.xpath("//button[@type='submit']")).click();
+		 
+	 }
+	 void Alert() {
+		 alertMsg = driver.switchTo().alert().getText();
+		 System.out.println("Alert Message:"+alertMsg);
+		 driver.switchTo().alert().accept();
+		 System.out.println("Customer Added Successfully");
+		 
+	 }
+	 
+	 void OpenAccount() {
+		 addacc=driver.findElement(By.cssSelector("button[ng-class='btnClass2']"));
+		 addacc.click();
+		 System.out.println("OpenAccount clicked");
+		 dropdown=driver.findElement(By.id("userSelect"));
+		 Select selectOption=new Select(dropdown);
+		 selectOption.selectByIndex(1);
+		 dropdown=driver.findElement(By.id("currency"));
+		 Select selectOption1=new Select(dropdown);
+		 selectOption1.selectByIndex(1);
+		 processbtn=driver.findElement(By.cssSelector("button[type='submit']"));
+		 processbtn.click();
+		 alertMsg = driver.switchTo().alert().getText();
+		 System.out.println("Alert Message :"+ alertMsg);
+		 driver.switchTo().alert().accept();
+		 System.out.println("Account opened Successfully");
+		 
+	 }
+	 
+	 void Customer() {
+		 driver.findElement(By.xpath("//button[contains(text(),'Customers')]")).click();
+		 driver.findElement(By.xpath("//input[@placeholder='search Customers']")).sendKeys("Hermoine");
+		 boolean status = driver.findElement(By.xpath("//td[contains(text()),'"+"Hermine" + "')]"))
+				 .isDisplayed();
+		 
+		 if (status) {
+			 System.out.println("Customer Found in Customers Section");
+		 } else {
+			 System.out.println("Customer Not Found");
+		 }
+		 
+	 }
+	 
+	 public static void main(String[] args) {
+		 Miniproject Project=new Miniproject();
+		 Project.openurl();
+		 Project.bankmanager();
+		 Project.Addcustomer();
+		 Project.EnterDetails();
+		 Project.Alert();
+		 Project.OpenAccount();
+		 Project.Customer();
+		
+		 
+		 }
+				 
+}	 
+		 
